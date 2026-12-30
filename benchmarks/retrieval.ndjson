@@ -1,0 +1,7 @@
+{"fts": false, "groups_matching": 75}
+{"fts": true, "groups_matching": 75}
+{"insert_10000_s": 0.413}
+{"query": "record42", "indexed": false, "median_ms": 34.9609}
+{"query": "record42", "indexed": true, "median_ms": 0.0366}
+{"query": "项目文档", "indexed": false, "median_ms": 46.8964}
+{"query": "项目文档", "indexed": true, "median_ms": 50.1679}

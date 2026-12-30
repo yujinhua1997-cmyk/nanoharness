@@ -1,0 +1,24 @@
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.venv/
+venv/
+.env
+*.db
+*.sqlite
+*.sqlite3
+*.jsonl
+tool_artifacts/
+.pytest_cache/
+.DS_Store
+
+# SQLite sidecar files may contain application data
+*-wal
+*-shm
+*-journal
+*.duckdb
+*.duckdb.wal
+*.duckdb.tmp/

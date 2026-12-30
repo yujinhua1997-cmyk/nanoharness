@@ -1,0 +1,51 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.11", "3.12", "3.13"]
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Docstring coverage check
+        run: |
+          python -c '
+          import ast, pathlib
+          missing = []
+          for p in sorted(pathlib.Path("src").rglob("*.py")):
+              tree = ast.parse(p.read_text(encoding="utf-8"))
+              if not ast.get_docstring(tree):
+                  missing.append(f"{p}:<module>")
+              for node in ast.walk(tree):
+                  if isinstance(node, (ast.ClassDef, ast.FunctionDef, ast.AsyncFunctionDef)):
+                      if not ast.get_docstring(node):
+                          missing.append(f"{p}:{node.lineno}:{node.name}")
+          assert not missing, f"Missing docstrings: {missing}"
+          print("DOCSTRING_MISSING=0")
+          '
+
+      - name: Run unit tests (strict ResourceWarning)
+        env:
+          PYTHONPATH: src
+        run: python -W error::ResourceWarning -m unittest discover -s tests -v
+
+      - name: Run offline examples
+        env:
+          PYTHONPATH: src
+        run: |
+          python -W error::ResourceWarning examples/quickstart_agent.py
+          python -W error::ResourceWarning examples/durable_workflow.py

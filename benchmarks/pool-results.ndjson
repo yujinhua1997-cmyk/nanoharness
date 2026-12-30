@@ -1,0 +1,6 @@
+{"case": "fanout", "concurrency": 32, "pool_workers": 32, "n": 1600, "outcomes": {"ok": 1600}, "seconds": 2.42, "goodput": 661.16, "cpu_cores": 0.37, "peak_mib": 32.27, "p50_ms": 48.2255, "p95_ms": 50.3754, "p99_ms": 51.3282}
+{"case": "fanout", "concurrency": 32, "pool_workers": 128, "n": 1600, "outcomes": {"ok": 1600}, "seconds": 0.6917, "goodput": 2313.26, "cpu_cores": 0.69, "peak_mib": 35.72, "p50_ms": 13.4927, "p95_ms": 15.9628, "p99_ms": 19.4712}
+{"case": "fanout", "concurrency": 32, "pool_workers": 32, "n": 1600, "outcomes": {"ok": 1600}, "seconds": 2.414, "goodput": 662.81, "cpu_cores": 0.39, "peak_mib": 31.94, "p50_ms": 48.1717, "p95_ms": 50.3117, "p99_ms": 51.2352}
+{"case": "fanout", "concurrency": 32, "pool_workers": 128, "n": 1600, "outcomes": {"ok": 1600}, "seconds": 0.6846, "goodput": 2337.28, "cpu_cores": 0.69, "peak_mib": 35.73, "p50_ms": 13.3439, "p95_ms": 15.4283, "p99_ms": 20.2722}
+{"case": "fanout", "concurrency": 32, "pool_workers": 32, "n": 1600, "outcomes": {"ok": 1600}, "seconds": 2.4729, "goodput": 647.0, "cpu_cores": 0.32, "peak_mib": 31.92, "p50_ms": 48.5363, "p95_ms": 56.1109, "p99_ms": 68.0094}
+{"case": "fanout", "concurrency": 32, "pool_workers": 128, "n": 1600, "outcomes": {"ok": 1600}, "seconds": 0.6946, "goodput": 2303.44, "cpu_cores": 0.68, "peak_mib": 35.81, "p50_ms": 13.3518, "p95_ms": 15.8862, "p99_ms": 18.6041}

@@ -1,0 +1,15 @@
+--- a/src/nanoharness/_sqlite.py
++++ b/src/nanoharness/_sqlite.py
+@@ -39,7 +39,11 @@
+             with self._session() as conn:
+                 conn.execute("PRAGMA journal_mode=WAL")
+                 conn.execute(f"PRAGMA busy_timeout={self.busy_timeout_ms}")
+-                conn.execute("PRAGMA synchronous=NORMAL")
++            # Benchmark experiment only. Use the same connection defaults as normal sessions.
++            conn = sqlite3.connect(self.db_path, timeout=self.busy_timeout_ms / 1000, check_same_thread=False)
++            conn.row_factory = sqlite3.Row
++            self._mem_conn = conn
++            self._finalizer = weakref.finalize(self, _close_conn_quietly, conn)
+ 
+     @contextmanager
+     def _session(self) -> Iterator[sqlite3.Connection]:

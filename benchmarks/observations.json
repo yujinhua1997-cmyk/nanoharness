@@ -1,0 +1,17 @@
+{
+  "same_key_effect_count": 2,
+  "last_of_201_expected_m200": "m199",
+  "shared_store_recall_in_fresh_session": true,
+  "synthetic_marker": {
+    "status": "verification_failed",
+    "reply": false,
+    "parsed": true
+  },
+  "late_l3_pending_count": 0,
+  "late_l3_called": true,
+  "four_tools_20ms": {
+    "status": "doom_loop_stopped",
+    "elapsed_ms": 97.37,
+    "finished_after_return": 4
+  }
+}

@@ -1,0 +1,38 @@
+--- a/src/nanoharness/agent.py
++++ b/src/nanoharness/agent.py
+@@ -11,6 +11,7 @@
+ import threading
+ import time
+ import typing
++import types
+ import uuid
+ from concurrent.futures import ThreadPoolExecutor
+ from dataclasses import dataclass, field
+@@ -329,7 +330,7 @@
+         origin = typing.get_origin(annotation)
+         args = typing.get_args(annotation)
+ 
+-        if origin is typing.Union or str(origin) == "types.UnionType":
++        if origin is typing.Union or origin is types.UnionType:
+             non_none = [a for a in args if a is not type(None)]
+             if len(non_none) == 1:
+                 return cls._hydrate_typed_value(value, non_none[0])
+--- a/src/nanoharness/tools.py
++++ b/src/nanoharness/tools.py
+@@ -5,6 +5,7 @@
+ import dataclasses
+ import inspect
+ import typing
++import types
+ from dataclasses import dataclass, field
+ from typing import Any, Callable, get_type_hints
+ 
+@@ -54,7 +55,7 @@
+     origin = typing.get_origin(annotation)
+     args = typing.get_args(annotation)
+ 
+-    if origin is typing.Union or str(origin) == "types.UnionType":
++    if origin is typing.Union or origin is types.UnionType:
+         non_none = [a for a in args if a is not type(None)]
+         if len(non_none) == 1:
+             return _python_type_to_json_schema(non_none[0])

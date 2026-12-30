@@ -1,0 +1,6 @@
+{"case": "disk", "concurrency": 8, "n": 1600, "outcomes": {"ok": 1600}, "seconds": 4.7644, "goodput": 335.82, "cpu_cores": 1.01, "peak_mib": 30.11, "p50_ms": 22.865, "p95_ms": 35.3933, "p99_ms": 42.8639}
+{"case": "disk", "concurrency": 8, "n": 1600, "outcomes": {"ok": 1600}, "seconds": 0.31, "goodput": 5161.42, "cpu_cores": 1.16, "peak_mib": 33.7, "p50_ms": 1.3852, "p95_ms": 2.8791, "p99_ms": 4.0399}
+{"case": "disk", "concurrency": 8, "n": 1600, "outcomes": {"ok": 1600}, "seconds": 4.6967, "goodput": 340.66, "cpu_cores": 1.03, "peak_mib": 29.98, "p50_ms": 22.3341, "p95_ms": 33.9317, "p99_ms": 47.3121}
+{"case": "disk", "concurrency": 8, "n": 1600, "outcomes": {"ok": 1600}, "seconds": 0.3047, "goodput": 5251.05, "cpu_cores": 1.16, "peak_mib": 31.06, "p50_ms": 1.373, "p95_ms": 2.7256, "p99_ms": 3.5329}
+{"case": "disk", "concurrency": 8, "n": 1600, "outcomes": {"ok": 1600}, "seconds": 4.6192, "goodput": 346.38, "cpu_cores": 1.03, "peak_mib": 30.12, "p50_ms": 22.0045, "p95_ms": 32.6403, "p99_ms": 44.7728}
+{"case": "disk", "concurrency": 8, "n": 1600, "outcomes": {"ok": 1600}, "seconds": 0.3213, "goodput": 4979.47, "cpu_cores": 1.13, "peak_mib": 31.39, "p50_ms": 1.433, "p95_ms": 2.9012, "p99_ms": 3.8308}

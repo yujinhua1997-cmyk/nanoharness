@@ -1,0 +1,1 @@
+{"python": "3.13.7", "duckdb": "2.0.1", "documents": 10000, "revision": 10000, "dimensions": 64, "queries": 30, "candidate_limit": 128, "build_s": 0.606, "sqlite_scan": {"p50_ms": 164.405, "p95_ms": 183.983}, "duckdb_rerank": {"p50_ms": 5.652, "p95_ms": 6.424}, "overlap_at_5": 1.0, "identical_order": 30}
