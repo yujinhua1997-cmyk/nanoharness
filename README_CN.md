@@ -37,13 +37,29 @@ NanoHarness 只专注做好 **Agent 运行时本身**，不掺杂特定业务代
 
 ---
 
-## 零配置快速运行（无需 API Key）
+## 快速运行示例
+
+### 1. 接入真实大模型（OpenAI / DeepSeek / 本地 Ollama·vLLM）
+
+通过环境变量配置 API Key 或本地兼容端点，`quickstart_agent.py` 会自动调用真实大模型：
 
 ```bash
-# 1. 通用 Agent 快速入门（L0/L3 权限 + 防注入 + 零幻觉自纠 + OTel + 离线审计回放）
-PYTHONPATH=src python3 examples/quickstart_agent.py
+# DeepSeek
+DEEPSEEK_API_KEY=sk-... PYTHONPATH=src python3 examples/quickstart_agent.py
 
-# 2. 持久化工作流（SQLite Checkpoint + step_once 幂等 + HITL 暂停恢复 + 有界并发）
+# OpenAI
+OPENAI_API_KEY=sk-... PYTHONPATH=src python3 examples/quickstart_agent.py
+
+# 本地部署的 Ollama / vLLM（无需云端 Key）
+OPENAI_BASE_URL=http://127.0.0.1:11434/v1 OPENAI_MODEL=llama3.1 PYTHONPATH=src python3 examples/quickstart_agent.py
+```
+
+### 2. 离线护栏机制演练（内置 `ScriptedMockLLM` 模拟桩）
+
+未设置 API Key 与 `OPENAI_BASE_URL` 时，`quickstart_agent.py` 会自动使用内置的确定性 `ScriptedMockLLM` 模拟模型交互，方便零 Token 成本直观体验 L0/L3 权限门禁、防注入清洗、零幻觉自纠、OTel 导出与离线审计回放；`durable_workflow.py` 为纯确定性工作流示例（Checkpoint + `step_once` 幂等 + HITL）：
+
+```bash
+PYTHONPATH=src python3 examples/quickstart_agent.py
 PYTHONPATH=src python3 examples/durable_workflow.py
 ```
 

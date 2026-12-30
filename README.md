@@ -74,7 +74,24 @@ with OpenAICompatibleClient(api_key="sk-...", base_url="https://api.openai.com/v
         print(res.reply, res.pending_actions)  # L3 tool waits for signed one-time human approval
 ```
 
-Run the included offline examples right away (no API key required):
+### Run the Included Examples
+
+**1. Connect a Real LLM (OpenAI / DeepSeek / Local Ollama or vLLM):**
+
+```bash
+# OpenAI
+OPENAI_API_KEY=sk-... PYTHONPATH=src python3 examples/quickstart_agent.py
+
+# DeepSeek
+DEEPSEEK_API_KEY=sk-... PYTHONPATH=src python3 examples/quickstart_agent.py
+
+# Local Ollama / vLLM (no cloud key needed)
+OPENAI_BASE_URL=http://127.0.0.1:11434/v1 OPENAI_MODEL=llama3.1 PYTHONPATH=src python3 examples/quickstart_agent.py
+```
+
+**2. Offline Guardrails & Workflow Sandbox (uses built-in `ScriptedMockLLM`):**
+
+If no API key or `OPENAI_BASE_URL` is set, `quickstart_agent.py` automatically falls back to `ScriptedMockLLM` so you can verify permissions, prompt-injection sanitization, grounding self-correction, and OTel replay locally with zero token spend:
 
 ```bash
 PYTHONPATH=src python3 examples/quickstart_agent.py

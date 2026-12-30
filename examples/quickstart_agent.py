@@ -1,4 +1,4 @@
-"""Minimalist out-of-the-box NanoHarness Agent quickstart.
+"""Minimalist NanoHarness Agent quickstart (supports both live LLMs and offline Mock replay).
 
 Demonstrates:
 1. Declarative L0 read-only tool + L3 human-confirmed action with HMAC anti-replay.
@@ -6,7 +6,11 @@ Demonstrates:
 3. Exact-token PatternGroundingGuard + NumericGroundingGuard self-correction.
 4. Black-box FlightRecorder offline replay and OpenTelemetry GenAI 1.28.0 span export.
 
-Run offline with zero setup:
+Run with a real LLM (OpenAI / DeepSeek / local Ollama or vLLM):
+    DEEPSEEK_API_KEY=sk-... PYTHONPATH=src python3 examples/quickstart_agent.py
+    OPENAI_API_KEY=sk-...   PYTHONPATH=src python3 examples/quickstart_agent.py
+
+Run offline guardrails demo (uses built-in ScriptedMockLLM when no API key is set):
     PYTHONPATH=src python3 examples/quickstart_agent.py
 """
 
@@ -62,12 +66,25 @@ def build_agent(*, use_live_llm: bool = False) -> tuple[NanoAgent, FlightRecorde
     )
     recorder = FlightRecorder(":memory:")
 
-    if use_live_llm and (os.environ.get("OPENAI_API_KEY") or os.environ.get("DEEPSEEK_API_KEY")):
-        api_key = os.environ.get("OPENAI_API_KEY") or os.environ["DEEPSEEK_API_KEY"]
-        base_url = os.environ.get("OPENAI_BASE_URL") or (
-            "https://api.openai.com/v1" if os.environ.get("OPENAI_API_KEY") else "https://api.deepseek.com/v1"
-        )
-        llm: Any = OpenAICompatibleClient(api_key=api_key, base_url=base_url)
+    has_live_env = bool(
+        os.environ.get("OPENAI_API_KEY")
+        or os.environ.get("DEEPSEEK_API_KEY")
+        or os.environ.get("OPENAI_BASE_URL")
+    )
+    if use_live_llm and has_live_env:
+        if os.environ.get("OPENAI_API_KEY"):
+            api_key = os.environ["OPENAI_API_KEY"]
+            base_url = os.environ.get("OPENAI_BASE_URL") or "https://api.openai.com/v1"
+            model = os.environ.get("OPENAI_MODEL") or "gpt-4o-mini"
+        elif os.environ.get("DEEPSEEK_API_KEY"):
+            api_key = os.environ["DEEPSEEK_API_KEY"]
+            base_url = os.environ.get("OPENAI_BASE_URL") or "https://api.deepseek.com/v1"
+            model = os.environ.get("OPENAI_MODEL") or "deepseek-chat"
+        else:
+            api_key = os.environ.get("LOCAL_API_KEY") or "local-llm"
+            base_url = os.environ["OPENAI_BASE_URL"]
+            model = os.environ.get("OPENAI_MODEL") or "llama3.1"
+        llm: Any = OpenAICompatibleClient(api_key=api_key, base_url=base_url, default_model=model)
     else:
         llm = ScriptedMockLLM(
             [
@@ -99,8 +116,15 @@ def build_agent(*, use_live_llm: bool = False) -> tuple[NanoAgent, FlightRecorde
 
 
 def main() -> None:
-    """Run the quickstart demo end-to-end."""
-    agent, recorder, tools = build_agent(use_live_llm=False)
+    """Run the quickstart demo (auto-detects live LLM env vars, otherwise runs offline Mock demo)."""
+    live_mode = bool(
+        os.environ.get("OPENAI_API_KEY")
+        or os.environ.get("DEEPSEEK_API_KEY")
+        or os.environ.get("OPENAI_BASE_URL")
+    )
+    agent, recorder, tools = build_agent(use_live_llm=live_mode)
+    mode_label = f"LIVE LLM ({agent.llm.default_model})" if live_mode else "OFFLINE MOCK (ScriptedMockLLM - set OPENAI_API_KEY or DEEPSEEK_API_KEY for live LLM)"
+    print(f"Mode: {mode_label}")
     try:
         res = agent.run("Inspect REC-1042 and prepare finalization.")
         print("Reply:", res.reply)
@@ -114,7 +138,10 @@ def main() -> None:
         replay = recorder.replay_run(res.run_id, max_allowed_tier=ToolRiskTier.L0_READ_ONLY, tier_map=tools.tier_map())
         print("L0 offline audit compliant:", replay["policy_compliant"])
     finally:
+        agent.close()
         recorder.close()
+        if hasattr(agent.llm, "close"):
+            agent.llm.close()
 
 
 if __name__ == "__main__":
